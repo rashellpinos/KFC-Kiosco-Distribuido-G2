@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KFC Autoservicio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="logo">KFC</div>
+    <div><h1>Autoservicio</h1><small id="info">Cargando...</small></div>
+    <button id="btnRed" type="button" class="sec">Ver red de kioscos</button>
+  </header>
+  <main>
+    <section class="menu" aria-label="Menú">
+      <p id="estado" role="status" hidden></p>
+      <button id="btnReintentar" type="button" hidden>Reintentar</button>
+      <div class="tabs">
+        <button type="button" data-t="combos" class="act" aria-pressed="true" disabled>Combos</button>
+        <button type="button" data-t="productos" aria-pressed="false" disabled>Adicionales</button>
+      </div>
+      <div id="lista" class="grid"></div>
+    </section>
+    <aside>
+      <h2>Tu pedido</h2>
+      <ul id="carrito"></ul>
+      <dl class="resumen" aria-live="polite">
+        <div><dt>Subtotal</dt><dd id="subtotal">$0.00</dd></div>
+        <div><dt>IVA 15%</dt><dd id="iva">$0.00</dd></div>
+        <div class="tot"><dt>Total</dt><dd id="total">$0.00</dd></div>
+      </dl>
+      <label for="consumo">Consumo</label>
+      <select id="consumo"><option>Servir</option><option>Llevar</option></select>
+      <label for="pago">Forma de pago</label>
+      <select id="pago" disabled></select>
+      <button id="btnPagar" type="button" disabled>Finalizar compra</button>
+    </aside>
+  </main>
+  <dialog id="modal" class="caja" aria-labelledby="tituloModal">
+    <h2 id="tituloModal"></h2>
+    <div id="modalTxt"></div>
+    <form method="dialog"><button>Cerrar</button></form>
+  </dialog>
+  <script src="app.js" defer></script>
+</body>
+</html>
