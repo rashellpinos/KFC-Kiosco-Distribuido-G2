@@ -1,0 +1,13 @@
+Infraestructura Azure - KFC Kioscos Distribuidos (Grupo 2)
+Suscripcion: Azure for Students | Grupo de recursos: rg-kfc-grupo2 | Region: Spain Central
+Red virtual: vm-kfc-kiosco1-vnet (10.0.0.0/16), subred default (10.0.0.0/24)
+NSG: nsg-kfc -> SSH-22 (300), SQL-1433 (310, solo IPs de casa del grupo), APP-3000 (320)
+Sistema: Ubuntu Server 22.04 LTS Gen2 | Usuario: kfcadmin | SQL Server 2022 Developer
+
+VM               Kiosco        Tamano                     IP privada
+vm-kfc-kiosco1   Cumbaya       Standard_D2s_v4 (2 vCPU, 8 GiB)  10.0.0.4
+vm-kfc-kiosco2   Sangolqui     Standard_D2s_v4 (2 vCPU, 8 GiB)  10.0.0.5
+vm-kfc-kiosco3   Norte y Sur   Standard_D2_v4  (2 vCPU, 8 GiB)  10.0.0.6
+
+Nota: B1ms (el tamano del PDF) no esta disponible para esta suscripcion en ninguna region permitida;
+Spain Central con D2s_v4/D2_v4 fue la unica opcion con cupo.
