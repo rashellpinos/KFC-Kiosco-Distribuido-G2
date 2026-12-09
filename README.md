@@ -81,11 +81,97 @@ Desarrollada en **Node.js** con **Express** y el conector **mssql**, ejecutándo
 
 ```text
 KFC-Kiosco-Distribuido-G2/
-├── public/                  # Interfaz web del kiosco (index.html, styles.css, app.js)
-├── sql/                     # Scripts de creación/carga por nodo, Linked Servers y 10 consultas
-├── docs/                    # Evidencias técnicas, capturas, informe final y presentación
-├── server.js                # Servidor Express y endpoints REST
-├── db.js                    # Pool de conexión a SQL Server
-├── package.json             # Dependencias del proyecto Node.js
-├── .env.example             # Plantilla de variables de entorno (sin credenciales reales)
-└── README.md                # Documentación general del proyecto
+├── public/                      # Interfaz web del kiosco (index.html, styles.css, app.js)
+├── sql/
+│   ├── 01_Nodo1_VM.sql          # Creación y carga de la base del Nodo 1 (Cumbayá)
+│   ├── 02_Nodo2_VM.sql          # Creación y carga de la base del Nodo 2 (Sangolquí)
+│   ├── 03_Nodo3_VM.sql          # Creación y carga de la base del Nodo 3 (Norte y Sur)
+│   ├── linked-server/           # 04-06: Linked Servers de cada nodo hacia los otros dos
+│   └── consultas/               # 07: las 10 consultas distribuidas; Consulta05-10 por separado
+├── evidencias/
+│   ├── jeremy/                  # Infraestructura en Azure: VMs, red, NSG y SQL Server
+│   ├── amaro/                   # Despliegue de la app en los 3 kioscos
+│   ├── estefano/                # Bases cargadas, Linked Servers, consultas y red de kioscos
+│   └── rashell/                 # Repositorio, compras de prueba y nodo caído
+├── docs/                        # Informe final (PDF) y presentación
+├── server.js                    # Servidor Express y endpoints REST
+├── db.js                        # Pool de conexión a SQL Server
+├── package.json                 # Dependencias del proyecto Node.js
+├── .env.example                 # Plantilla de variables de entorno (sin credenciales reales)
+└── README.md                    # Documentación general del proyecto
+```
+
+---
+
+## Evidencias
+
+### Jeremy Vilaña — Infraestructura en Azure
+- [Huellas SSH ED25519](evidencias/jeremy/Huellas_SSH_ED25519.png)
+- [Infra 04 grupo recursos](evidencias/jeremy/Infra_04_grupo_recursos.png)
+- [Infra 05 VMs en ejecucion](evidencias/jeremy/Infra_05_VMs_en_ejecucion.png)
+- [Infra 06 VM1](evidencias/jeremy/Infra_06_VM1.png)
+- [Infra 06 VM2](evidencias/jeremy/Infra_06_VM2.png)
+- [Infra 06 VM3](evidencias/jeremy/Infra_06_VM3.png)
+- [Infra 07a reglas puertos](evidencias/jeremy/Infra_07a_reglas_puertos.png)
+- [Infra 07b origen reglas](evidencias/jeremy/Infra_07b_origen_reglas.png)
+- [Infra 07c SQL-1433 origenes](evidencias/jeremy/Infra_07c_SQL-1433_origenes.png)
+- [Infra 08 SQL instalado](evidencias/jeremy/Infra_08_SQL_instalado.png)
+- [Infra 09 10 SQL activo y 1433 entre VMs](evidencias/jeremy/Infra_09_10_SQL_activo_y_1433_entre_VMs.png)
+- [Infra 11 IPs y regla 1433](evidencias/jeremy/Infra_11_IPs_y_regla_1433.png)
+- [kiosco3 detenido consola](evidencias/jeremy/kiosco3_detenido_consola.jpg)
+- [kiosco3 detenido portal](evidencias/jeremy/kiosco3_detenido_portal.jpg)
+
+### Amaro Caiza — Despliegue de la aplicación
+- [Kiosco 1: aplicación en línea con PM2](evidencias/amaro/App_01_K1.png)
+- [Kiosco 2: aplicación en línea con PM2](evidencias/amaro/App_01_K2.png)
+- [Kiosco 3: aplicación en línea con PM2](evidencias/amaro/App_01_K3.png)
+- [Kiosco 1: interfaz de autoservicio](evidencias/amaro/App_02_K1.png)
+- [Kiosco 2: interfaz de autoservicio](evidencias/amaro/App_02_K2.png)
+- [Kiosco 3: interfaz de autoservicio](evidencias/amaro/App_02_K3.png)
+
+### Estefano Ramírez — Linked Servers y consultas distribuidas
+- [Red de kioscos desde la app](evidencias/estefano/App_Red.png)
+- [Base del Kiosco 1 cargada](evidencias/estefano/Base_K1.png)
+- [Base del Kiosco 2 cargada](evidencias/estefano/Base_K2.png)
+- [Base del Kiosco 3 cargada](evidencias/estefano/Base_K3.png)
+- [Consulta 01](evidencias/estefano/Consulta01.png)
+- [Consulta 01 tras las compras de prueba](evidencias/estefano/Consulta01_despues.png)
+- [Consulta 02](evidencias/estefano/Consulta02.png)
+- [Consulta 02 tras las compras de prueba](evidencias/estefano/Consulta02_despues.png)
+- [Consulta 03](evidencias/estefano/Consulta03.png)
+- [Consulta 04](evidencias/estefano/Consulta04.png)
+- [Consulta 05](evidencias/estefano/Consulta05.png)
+- [Consulta 06](evidencias/estefano/Consulta06.png)
+- [Consulta 07](evidencias/estefano/Consulta07.png)
+- [Consulta 08](evidencias/estefano/Consulta08.png)
+- [Consulta 09](evidencias/estefano/Consulta09.png)
+- [Consulta 10](evidencias/estefano/Consulta10.png)
+- [Linked Server del Kiosco 1](evidencias/estefano/Linked_K1.png)
+- [Script del Linked Server (Kiosco 1)](evidencias/estefano/Linked_K1_script.png)
+- [Linked Server del Kiosco 2](evidencias/estefano/Linked_K2.png)
+- [Linked Server del Kiosco 3](evidencias/estefano/Linked_K3.png)
+- [Últimos pedidos en los 3 nodos](evidencias/estefano/Ultimos_pedidos.png)
+
+### Rashell Pinos — Repositorio, compras de prueba y nodo caído
+- [Colaboradores del repositorio](evidencias/rashell/Rashell_01.png)
+- [Gráfico de ramas en GitHub](evidencias/rashell/Rashell_02.png)
+- [Kiosco 1: compra de prueba (1)](evidencias/rashell/Rashell_K1_01.png)
+- [Kiosco 1: compra de prueba (2)](evidencias/rashell/Rashell_K1_02.png)
+- [Kiosco 1: compra de prueba (3)](evidencias/rashell/Rashell_K1_03.png)
+- [Kiosco 1: compra de prueba (4)](evidencias/rashell/Rashell_K1_04.png)
+- [Kiosco 2: compra de prueba (1)](evidencias/rashell/Rashell_K2_01.png)
+- [Kiosco 2: compra de prueba (2)](evidencias/rashell/Rashell_K2_02.png)
+- [Kiosco 2: compra de prueba (3)](evidencias/rashell/Rashell_K2_03.png)
+- [Kiosco 2: compra de prueba (4)](evidencias/rashell/Rashell_K2_04.png)
+- [Kiosco 3: compra de prueba (1)](evidencias/rashell/Rashell_K3_01.png)
+- [Kiosco 3: compra de prueba (2)](evidencias/rashell/Rashell_K3_02.png)
+- [Kiosco 3: compra de prueba (3)](evidencias/rashell/Rashell_K3_03.png)
+- [Kiosco 3: compra de prueba (4)](evidencias/rashell/Rashell_K3_04.png)
+- [Nodo caído 1: Kiosco 3 detenido en Azure](evidencias/rashell/Rashell_NodoCaido_Parte1.jpeg)
+- [Nodo caído 2: KIOSCO3 sin conexión](evidencias/rashell/Rashell_NodoCaido_Parte2.png)
+- [Nodo caído 3: red restablecida](evidencias/rashell/Rashell_NodoCaido_Parte3.png)
+- [Red de kioscos](evidencias/rashell/Rashell_Red.png)
+
+### Documentos finales
+- [Informe final (PDF)](docs/Grupo2_KFC_Distribuido.pdf)
+- [Presentación (PDF)](docs/Grupo2_KFC_Distribuido_Presentacion.pdf)
