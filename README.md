@@ -54,8 +54,8 @@ Cada nodo tiene registrados a los otros dos nodos mediante el proveedor `MSOLEDB
 
 Se implementaron **10 consultas distribuidas** utilizando `UNION ALL` y cláusulas `COLLATE DATABASE_DEFAULT` para consolidar la información de toda la cadena:
 
-1. **Pedidos por nodo** (30 pedidos de carga inicial: 13 + 6 + 11; 36 pedidos tras las compras de prueba: 15 + 9 + 12).
-2. **Total facturado** de la cadena (`$626` acumulados tras las pruebas).
+1. **Pedidos por nodo** (30 pedidos de carga inicial: 13 + 6 + 11; 37 pedidos tras las compras de prueba: 16 + 9 + 12).
+2. **Total facturado** de la cadena (`$634.73` acumulados tras las pruebas).
 3. **Kioscos activos de la cadena**.
 4. **Combos más vendidos** (liderado por *Combo Crispy* con 11 unidades).
 5. **Adicionales más vendidos**.
